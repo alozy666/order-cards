@@ -1,5 +1,7 @@
-/* The assessment of a path: five questions, one at a time, feedback after each answer, then how many of the five,
-   the step of the activity to go back to, and after a pass (four of the five) the place to go next in the book.
+/* The assessment of a path (one page for each of the three paths, one data file each): five questions, one at a
+   time, feedback after each answer, then how many of the five, the part of the activity to go back to (a station of
+   the game, a task of the tour, a step of the WebAR activity), and after a pass (four of the five) the place to go
+   next in the book.
    The right answer is not shown after a wrong one: the pupil goes back to the activity, tries again and repeats.
    No sign-in, no data sent anywhere, nothing stored: everything stays on this page. */
 (function () {
@@ -8,7 +10,7 @@
   var LET = ["أ", "ب", "ج", "د"];
   var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var CROSS = '<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
-  // the sign of each part: something that rolls, a riddle, two things side by side
+  // the sign of each part. The third path: something that rolls, a riddle, two things side by side; the other pages bring their own
   var GLYPH = {
     roll: '<svg viewBox="0 0 24 24"><circle cx="14.5" cy="12" r="6.5"/><path d="M2.5 8h3.5M1.5 12h3.5M2.5 16h3.5"/></svg>',
     riddle: "؟",
@@ -24,7 +26,18 @@
     window.scrollTo(0, 0);
   }
   function text(id, s) { $(id).textContent = s; }
-  function glyph(key) { var g = document.createElement("span"); g.className = "glyph"; g.setAttribute("aria-hidden", "true"); g.innerHTML = GLYPH[key] || ""; return g; }
+  // digits stay in the book's style but a little larger, so the small ٠ is not missed
+  function digits(id, s) {
+    var box = $(id); box.innerHTML = "";
+    s.split(/([٠-٩]+)/).forEach(function (part, k) {
+      if (!part) return;
+      if (k % 2) { var d = document.createElement("b"); d.className = "d"; d.textContent = part; box.appendChild(d); }
+      else box.appendChild(document.createTextNode(part));
+    });
+  }
+  var ICON = {};
+  P.groups.forEach(function (g) { ICON[g.key] = g.glyph || GLYPH[g.key] || ""; });
+  function glyph(key) { var g = document.createElement("span"); g.className = "glyph"; g.setAttribute("aria-hidden", "true"); g.innerHTML = ICON[key]; return g; }
   function of(group) { return P.questions.filter(function (q) { return q.group === group; }); }
 
   /* ---------- the voice ----------
@@ -80,6 +93,8 @@
     leg.appendChild(glyph(g.key)); leg.appendChild(ol);
     $("track").appendChild(leg);
   });
+  // a part with two questions gets a wider place on the bar than a part with one
+  $("track").style.gridTemplateColumns = P.groups.map(function (g) { return of(g.key).length > 1 ? "1.55fr" : "1fr"; }).join(" ");
   $("go").addEventListener("click", function () { state = { i: 0, answers: [] }; show("quiz"); render(); });
 
   /* ---------- question ---------- */
@@ -98,15 +113,18 @@
       var dots = legs[s].querySelectorAll("li");
       for (var d = 0; d < dots.length; d++, at++) dots[d].className = at < state.i ? "done" : at === state.i ? "now" : "";
     }
-    text("stem", q.stem);
+    digits("stem", q.stem);
     $("pic").hidden = !q.img;
+    $("pic").className = "pic" + (q.frame ? " frame" : "") + (q.tall ? " tall" : "");
     if (q.img) { $("pic-img").src = q.img; $("pic-img").alt = q.alt; }
-    var stage = $("stage");
-    stage.hidden = !q.hidden;
-    stage.classList.remove("open");
-    if (q.hidden) {
-      $("stage-img").src = q.hidden.img; $("stage-img").alt = "";
-      stage.setAttribute("role", "img"); stage.setAttribute("aria-label", ui.curtain);
+    var stage = $("stage");                                   // only the page of the third path has one
+    if (stage) {
+      stage.hidden = !q.hidden;
+      stage.classList.remove("open");
+      if (q.hidden) {
+        $("stage-img").src = q.hidden.img; $("stage-img").alt = "";
+        stage.setAttribute("role", "img"); stage.setAttribute("aria-label", ui.curtain);
+      }
     }
     var box = $("options"); box.innerHTML = "";
     box.className = "options " + q.layout;
@@ -114,10 +132,11 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "opt";
       var inner = '<span class="letter">' + LET[k] + '</span><span class="mark" aria-hidden="true"></span>';
-      inner += o.img ? '<img src="' + o.img + '" alt="">' : '<span class="txt"></span>';
+      inner += o.img ? '<img src="' + o.img + '" alt="">' : o.num ? '<span class="num"></span>' : '<span class="txt"></span>';
       b.innerHTML = inner;
       if (o.text) b.querySelector(".txt").textContent = o.text;
-      b.setAttribute("aria-label", LET[k] + "، " + (o.text || o.alt));
+      if (o.num) b.querySelector(".num").textContent = o.num;
+      b.setAttribute("aria-label", LET[k] + "، " + (o.text || o.num || o.alt));
       b.addEventListener("click", function () { choose(k); });
       box.appendChild(b);
     });
@@ -153,7 +172,7 @@
     var fb = $("feedback");
     fb.className = "feedback " + (ok ? "is-right" : "is-wrong");
     $("fb-buddy").src = ok ? "img/ui/ulba-joy.webp" : "img/ui/ulba-think.webp";
-    text("fb-text", ok ? q.right : q.wrong[String(k)]);
+    digits("fb-text", ok ? q.right : q.wrong[String(k)]);
     text("t-next", state.i === P.questions.length - 1 ? ui.finish : ui.next);
     fb.hidden = false;
     document.body.classList.add("has-fb");
@@ -194,7 +213,7 @@
         li.appendChild(name); li.appendChild(m); ul.appendChild(li);
       });
       card.appendChild(glyph(g.key)); card.appendChild(h); card.appendChild(ul);
-      if (miss && !r.pass) {                                 // the step of the activity to do again, by its own words (only when the pupil goes back)
+      if (miss && !r.pass) {                                 // the part of the activity to do again, by its own words (only when the pupil goes back)
         var redo = document.createElement("p"); redo.className = "redo";
         var b = document.createElement("b"); b.textContent = ui.redo;
         redo.appendChild(b); redo.appendChild(document.createTextNode(g.step));

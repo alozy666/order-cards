@@ -21,6 +21,15 @@
 .pic { max-width: 420px; }
 .pic img { height: clamp(150px, 34vw, 200px); }
 
+/* a picture that must be read closely (a shelf, a window of sticks) gets more room */
+.pic.tall { max-width: 520px; }
+.pic.tall img { height: clamp(190px, 44vw, 290px); }
+
+.bubble .d { font-size: 1.35em; padding: 0 0.12em; color: var(--coral-d); }
+
+/* the listen button always says what it does, on a phone too (Ali, 29 Nov: an icon alone is not understood) */
+.listen span { display: inline; }
+
 /* drawn options: four solids, no words */
 .options.pics .opt img { height: clamp(104px, 25vw, 140px); filter: drop-shadow(0 4px 5px rgba(43,26,18,0.18)); }
 
@@ -62,6 +71,18 @@
 .mark-card .redo { margin: 8px 0 2px; padding: 8px 8px 6px; border-radius: 12px; background: #FBE3DC; font-family: var(--body); font-weight: 700;
   font-size: 1.08rem; line-height: 1.75; text-align: start; }
 .mark-card .redo b { display: block; font-family: var(--head); font-weight: 800; font-size: 0.95rem; color: var(--coral-d); }
+/* five parts (the first and second paths): one row for each, its sign and name, then the mark of its question */
+.marks.rows { grid-template-columns: 1fr; gap: 10px; }
+.marks.rows .mark-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; text-align: start; padding: 10px 14px; }
+.marks.rows .mark-card:nth-child(4) { animation-delay: 0.36s; }
+.marks.rows .mark-card:nth-child(5) { animation-delay: 0.48s; }
+.marks.rows .mark-card .glyph { margin: 0; width: 44px; height: 44px; font-size: 1.7rem; }
+.marks.rows .mark-card .glyph svg { width: 27px; height: 27px; }
+.marks.rows .mark-card h3 { margin: 0; }
+.marks.rows .mark-card ul { display: flex; gap: 8px; }
+.marks.rows .mark-card li { border: 0; padding: 0; gap: 6px; font-size: 1.05rem; }
+.marks.rows .mark-card .redo { grid-column: 1 / -1; margin: 4px 0 0; }
+.marks.rows .mark-card .redo b { display: inline; margin-inline-end: 6px; }
 #r-next { margin: 6px 0 14px; animation: rise 0.45s ease 0.3s both; }
 #r-next .path-card { margin-bottom: 12px; }
 
@@ -72,6 +93,9 @@
   .glyph { width: 28px; height: 28px; font-size: 1.1rem; box-shadow: 0 2px 0 var(--gold-d); }
   .glyph svg { width: 18px; height: 18px; }
   .pic img { height: clamp(104px, 30vw, 150px); }
+  .pic.tall img { height: clamp(150px, 50vw, 230px); }
+  .stem-row { flex-direction: column; align-items: stretch; gap: 6px; }      /* the question keeps the whole line; the button sits under it */
+  .listen { align-self: flex-start; width: auto; padding: 0 14px; }
   .options.pics .opt img { height: clamp(78px, 23vw, 112px); }
   .options.lines { gap: 8px; }
   .options.lines .opt { min-height: 56px; padding: 9px 46px 9px 42px; }
@@ -91,4 +115,10 @@
   .marks.three .mark-card ul { display: flex; gap: 8px; }
   .marks.three .mark-card li { border: 0; padding: 0; gap: 4px; font-size: 0.95rem; }
   .marks.three .mark-card .redo { grid-column: 1 / -1; margin: 4px 0 0; font-size: 1rem; }
+  .marks.rows { gap: 8px; }
+  .marks.rows .mark-card { padding: 8px 12px; gap: 4px 10px; }
+  .marks.rows .mark-card .glyph { width: 38px; height: 38px; font-size: 1.45rem; }
+  .marks.rows .mark-card .glyph svg { width: 23px; height: 23px; }
+  .marks.rows .mark-card li { font-size: 0.95rem; }
+  .marks.rows .mark-card .redo { font-size: 1rem; }
 }

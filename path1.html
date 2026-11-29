@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مخزن الصناديق</title>
+<meta name="description" content="تقييم مسار مخزن الصناديق، درس وصف المجسمات، الصف الثاني">
+<meta name="theme-color" content="#07232A">
+<link rel="preload" href="fonts/naskh-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/path-playpen-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="goal.css">
+<link rel="stylesheet" href="path.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main id="app">
+
+  <!-- start -->
+  <section id="start" class="screen" aria-labelledby="t-title">
+    <div class="hero">
+      <img src="img/ui/path1-hero.webp" alt="" width="1200" height="670">
+      <div class="shade"></div>
+      <p class="pill" id="t-kicker"></p>
+      <h1 class="gold" id="t-title"></h1>
+    </div>
+    <div class="talk">
+      <img class="buddy" src="img/ui/ulba-wave.webp" alt="عُلبة يلوّح بيده" width="420" height="420">
+      <p class="bubble" id="t-hello"></p>
+    </div>
+    <div class="ticket">
+      <h2 id="t-steps"></h2>
+      <ol id="steps"></ol>
+    </div>
+    <button class="btn" id="go" type="button"><span id="t-start"></span> <span class="arrow" aria-hidden="true">←</span></button>
+  </section>
+
+  <!-- one question at a time -->
+  <section id="quiz" class="screen" hidden aria-live="off">
+    <header class="bar">
+      <p class="count" id="count"></p>
+      <button class="sound" id="sound" type="button" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="track" id="track" aria-hidden="true"></div>
+    </header>
+    <article class="card" id="card">
+      <div class="stem-row">
+        <h2 class="stem" id="stem" tabindex="-1"></h2>
+        <button class="listen" id="listen" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="t-listen"></span>
+        </button>
+      </div>
+      <!-- the picture of the question, when it has one -->
+      <figure class="pic" id="pic" hidden><img id="pic-img" alt=""></figure>
+      <div class="options" id="options" role="group" aria-labelledby="stem"></div>
+    </article>
+    <div class="feedback" id="feedback" hidden aria-live="polite">
+      <img class="buddy" id="fb-buddy" src="img/ui/ulba-joy.webp" alt="" width="420" height="420">
+      <div class="fb-body">
+        <p class="bubble" id="fb-text"></p>
+        <button class="btn small" id="next" type="button"><span id="t-next"></span> <span class="arrow" aria-hidden="true">←</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- result: how many of the five, the message, the part of the activity to go back to, and after a pass the place to go next -->
+  <section id="result" class="screen" hidden aria-labelledby="r-score-label">
+    <div class="glory" id="glory">
+      <div class="seal">
+        <p class="seal-label" id="r-score-label"></p>
+        <p class="seal-num" id="r-score"></p>
+        <p class="seal-of" id="r-of"></p>
+      </div>
+    </div>
+    <div class="talk">
+      <img class="buddy" id="r-buddy" src="img/ui/ulba-joy.webp" alt="" width="420" height="420">
+      <p class="bubble say" id="r-say" aria-live="polite"></p>
+    </div>
+    <div class="marks rows" id="marks"></div>
+    <div id="r-next" hidden>
+      <div class="path-card">
+        <img id="r-next-img" alt="" width="1200" height="670">
+        <div class="shade"></div>
+        <p class="pill" id="r-next-label"></p>
+        <h2 class="gold" id="r-next-name"></h2>
+      </div>
+      <p class="goto" id="r-goto"></p>
+    </div>
+    <button class="btn ghost" id="again" type="button"><span id="t-again"></span></button>
+  </section>
+
+</main>
+<noscript><p class="noscript">يحتاج التقييم إلى تشغيل JavaScript في المتصفح.</p></noscript>
+<script src="path1-data.js"></script>
+<script src="path.js"></script>
+</body>
+</html>
