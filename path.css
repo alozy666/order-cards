@@ -1,0 +1,94 @@
+/* The assessment page of a path (five questions). Loaded after style.css and goal.css and only adds what these pages need. */
+@font-face { font-family: "PlaypenP"; src: url("fonts/path-playpen-extrabold.woff2") format("woff2"); font-weight: 800; font-display: swap;
+  unicode-range: U+0020-002F, U+003A-00FF, U+0600-065F, U+066A-06FF, U+2190-2193; }
+@font-face { font-family: "PlaypenP"; src: url("fonts/path-playpen-bold.woff2") format("woff2"); font-weight: 700; font-display: swap;
+  unicode-range: U+0020-002F, U+003A-00FF, U+0600-065F, U+066A-06FF, U+2190-2193; }
+:root { --head: "PlaypenP", "Naskh", "Tahoma", sans-serif; }
+
+.hero img { object-position: 50% 40%; }
+.hero h1 { font-size: clamp(2rem, 7.4vw, 3.3rem); }
+.hero .pill { top: 18px; bottom: auto; }                 /* the title may take two lines: the label sits in the top corner */
+
+/* ---------- progress: one bar for each question, grouped by the part of the activity it belongs to ---------- */
+.track { grid-template-columns: 1fr 1.55fr 1.55fr; gap: 12px; }
+.leg ol { grid-template-columns: repeat(var(--n, 1), 1fr); }
+.glyph { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--ink);
+  font-family: var(--body); font-weight: 700; font-size: 1.45rem; line-height: 1; box-shadow: 0 3px 0 var(--gold-d); transition: transform 0.25s ease; }
+.glyph svg { width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.leg.on .glyph { transform: scale(1.14); }
+
+/* ---------- the question ---------- */
+.pic { max-width: 420px; }
+.pic img { height: clamp(150px, 34vw, 200px); }
+
+/* drawn options: four solids, no words */
+.options.pics .opt img { height: clamp(104px, 25vw, 140px); filter: drop-shadow(0 4px 5px rgba(43,26,18,0.18)); }
+
+/* sentence options: one under the other, the letter at the start of the line */
+.options.lines { grid-template-columns: 1fr; gap: 10px; }
+.options.lines .opt { min-height: 68px; justify-content: flex-start; padding: 12px 64px 12px 56px; text-align: start; }
+.options.lines .opt .letter, .options.lines .opt .mark { top: 50%; margin-top: -1.05rem; }
+.options.lines .opt .letter { right: 14px; }
+.options.lines .opt .mark { left: 12px; }
+.options.lines .opt .txt { padding: 0; font-size: clamp(1.25rem, 4.2vw, 1.5rem); line-height: 1.7; }
+
+/* a riddle: the solid stands on a small stage, behind a curtain that opens only with the right answer */
+.stage { position: relative; margin: 12px auto 4px; max-width: 420px; height: clamp(170px, 38vw, 220px); border-radius: var(--r-md); overflow: hidden;
+  background: radial-gradient(ellipse at 50% 108%, #FFE9A8 0%, #FFF6DC 42%, #FFFDF6 78%); box-shadow: inset 0 0 0 3px var(--gold), 0 4px 0 var(--gold-d); }
+.stage img { position: absolute; left: 50%; bottom: 10px; height: 78%; width: auto; max-width: 70%; transform: translateX(-50%) scale(0.82); opacity: 0;
+  transition: opacity 0.35s ease 0.35s, transform 0.6s cubic-bezier(.2,1.4,.4,1) 0.35s; }
+.stage.open img { opacity: 1; transform: translateX(-50%); }
+.drape { position: absolute; top: 0; bottom: 0; width: 52%;
+  background: repeating-linear-gradient(90deg, #8E2B26 0 7px, #C2413B 13px 21px, #D9605A 26px, #C2413B 31px 37px, #8E2B26 44px);
+  box-shadow: inset 0 -16px 18px rgba(43,26,18,0.3); transition: transform 0.9s cubic-bezier(.6,.05,.3,1); }
+.drape.a { right: 0; border-radius: 0 0 0 26px; transform-origin: right center; }
+.drape.b { left: 0; border-radius: 0 0 26px 0; transform-origin: left center; }
+.stage.open .drape.a { transform: translateX(84%) scaleX(0.9); }
+.stage.open .drape.b { transform: translateX(-84%) scaleX(0.9); }
+.pelmet { position: absolute; top: 0; left: 0; right: 0; height: 26px; background: linear-gradient(180deg, #FFF1C4, var(--gold) 55%, var(--gold-d));
+  box-shadow: 0 3px 0 rgba(43,26,18,0.25); border-radius: 0 0 50% 50% / 0 0 14px 14px; }
+.ask { position: absolute; left: 50%; top: 54%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--body); font-weight: 700; font-size: 3.2rem; line-height: 1; color: var(--ink);
+  background: radial-gradient(circle at 35% 28%, #FFF1C4, var(--gold) 58%, var(--gold-d)); box-shadow: 0 0 0 5px rgba(255,244,224,0.5), 0 8px 16px rgba(43,26,18,0.4);
+  transition: opacity 0.3s ease, transform 0.45s ease; animation: bob 2.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+.stage.open .ask { opacity: 0; transform: scale(0.4); animation: none; }
+
+/* ---------- result: one card for each part, and after a pass the place to go next ---------- */
+.marks.three { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.mark-card:nth-child(3) { animation-delay: 0.24s; }
+.mark-card .glyph { margin: 2px auto 6px; width: 54px; height: 54px; font-size: 2rem; }
+.mark-card .glyph svg { width: 32px; height: 32px; }
+.mark-card .redo { margin: 8px 0 2px; padding: 8px 8px 6px; border-radius: 12px; background: #FBE3DC; font-family: var(--body); font-weight: 700;
+  font-size: 1.08rem; line-height: 1.75; text-align: start; }
+.mark-card .redo b { display: block; font-family: var(--head); font-weight: 800; font-size: 0.95rem; color: var(--coral-d); }
+#r-next { margin: 6px 0 14px; animation: rise 0.45s ease 0.3s both; }
+#r-next .path-card { margin-bottom: 12px; }
+
+@media (max-width: 699px) {
+  .hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.6rem); }
+  .hero .pill { top: 14px; bottom: auto; }
+  .track { gap: 6px; }
+  .glyph { width: 28px; height: 28px; font-size: 1.1rem; box-shadow: 0 2px 0 var(--gold-d); }
+  .glyph svg { width: 18px; height: 18px; }
+  .pic img { height: clamp(104px, 30vw, 150px); }
+  .options.pics .opt img { height: clamp(78px, 23vw, 112px); }
+  .options.lines { gap: 8px; }
+  .options.lines .opt { min-height: 56px; padding: 9px 46px 9px 42px; }
+  .options.lines .opt .letter, .options.lines .opt .mark { margin-top: -0.85rem; top: 50%; }
+  .options.lines .opt .letter { right: 9px; }
+  .options.lines .opt .mark { left: 8px; }
+  .options.lines .opt .txt { font-size: clamp(1.08rem, 4.6vw, 1.25rem); }
+  .stage { margin: 8px auto 2px; height: clamp(118px, 34vw, 160px); }
+  .pelmet { height: 20px; }
+  .ask { width: 64px; height: 64px; margin: -32px 0 0 -32px; font-size: 2.4rem; }
+  /* on a phone each part is one row: its sign and name, then the marks of its questions */
+  .marks.three { grid-template-columns: 1fr; gap: 10px; }
+  .marks.three .mark-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; text-align: start; padding: 10px 12px; }
+  .marks.three .mark-card .glyph { margin: 0; width: 40px; height: 40px; font-size: 1.5rem; }
+  .marks.three .mark-card .glyph svg { width: 24px; height: 24px; }
+  .marks.three .mark-card h3 { margin: 0; }
+  .marks.three .mark-card ul { display: flex; gap: 8px; }
+  .marks.three .mark-card li { border: 0; padding: 0; gap: 4px; font-size: 0.95rem; }
+  .marks.three .mark-card .redo { grid-column: 1 / -1; margin: 4px 0 0; font-size: 1rem; }
+}
