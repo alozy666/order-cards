@@ -29,21 +29,54 @@
   });
   $("go").addEventListener("click", function () { state = { i: 0, answers: [] }; show("quiz"); render(); });
 
-  /* ---------- read aloud (only if the device has an Arabic voice) ---------- */
+  /* ---------- the voice ----------
+     With the recorded clips: every sentence is spoken as it appears (welcome, question, feedback, path), one player so
+     a new sentence stops the one before it, and a button that turns the voice off; "listen" repeats the question.
+     Without them: "listen" reads the question with the device's own Arabic voice, if it has one. */
+  var player = new Audio(), soundOn = true;
+  player.preload = "auto";
+  function say(src, always) {
+    player.pause();
+    if (!Q.voice || !src || (!soundOn && !always)) return;
+    player.src = src;
+    var p = player.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  $("sound").hidden = !Q.voice;
+  $("sound").setAttribute("aria-label", "الصوت");
+  $("sound").addEventListener("click", function () {
+    soundOn = !soundOn;
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if (!soundOn) player.pause();
+  });
   function pickVoice() {
-    if (!("speechSynthesis" in window)) return;
+    if (Q.voice || !("speechSynthesis" in window)) return;
     var vs = window.speechSynthesis.getVoices().filter(function (v) { return /^ar/i.test(v.lang); });
     voice = vs[0] || null;
     $("listen").hidden = !voice;
   }
-  if ("speechSynthesis" in window) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
+  if (Q.voice) $("listen").hidden = false;
+  else if ("speechSynthesis" in window) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
   $("listen").addEventListener("click", function () {
+    if (Q.voice) return say(Q.questions[state.i].audio.stem, true);
     if (!voice) return;
     window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance($("stem").textContent);
     u.voice = voice; u.lang = voice.lang; u.rate = 0.85;
     window.speechSynthesis.speak(u);
   });
+  /* the welcome sentence: a browser lets a page speak only after a touch, so it plays on arrival when allowed,
+     otherwise on the first touch of the welcome screen (the start button goes straight to the first question) */
+  var greeted = false;
+  if (Q.voice && Q.hello_audio) {
+    player.src = Q.hello_audio;
+    var first = player.play();
+    if (first && first.then) first.then(function () { greeted = true; }, function () {});
+    $("start").addEventListener("pointerdown", function (e) {
+      if (greeted || e.target.closest("#go")) return;
+      greeted = true; say(Q.hello_audio);
+    });
+  }
 
   /* ---------- question ---------- */
   function render() {
@@ -86,6 +119,7 @@
     var card = $("card"); card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
     $("stem").focus({ preventScroll: true });
     preload(state.i + 1);
+    say(q.audio.stem);
   }
 
   function choose(k) {
@@ -112,6 +146,7 @@
     fb.className = "feedback " + (ok ? "is-right" : "is-wrong");
     $("fb-buddy").src = ok ? "img/ui/ulba-joy.webp" : "img/ui/ulba-think.webp";
     text("fb-text", ok ? q.right : q.wrong[String(k)]);
+    say(ok ? q.audio.right : q.audio.wrong[String(k)]);
     text("t-next", state.i === Q.questions.length - 1 ? ui.finish : ui.next);
     fb.hidden = false;
     document.body.classList.add("has-fb");
@@ -159,6 +194,7 @@
     }
     document.body.classList.remove("has-fb");
     show("result");
+    say(p.audio);
   }
-  $("again").addEventListener("click", function () { show("start"); });
+  $("again").addEventListener("click", function () { player.pause(); show("start"); });
 })();

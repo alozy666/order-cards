@@ -76,6 +76,18 @@
     u.voice = device; u.lang = device.lang; u.rate = 0.85;
     window.speechSynthesis.speak(u);
   });
+  /* the welcome sentence: a browser lets a page speak only after a touch, so it plays on arrival when allowed,
+     otherwise on the first touch of the welcome screen (the start button goes straight to the first question) */
+  var greeted = false;
+  if (P.voice && P.hello_audio) {
+    player.src = P.hello_audio;
+    var first = player.play();
+    if (first && first.then) first.then(function () { greeted = true; }, function () {});
+    $("start").addEventListener("pointerdown", function (e) {
+      if (greeted || e.target.closest("#go")) return;
+      greeted = true; say(P.hello_audio);
+    });
+  }
 
   /* ---------- start ---------- */
   text("t-kicker", ui.kicker); text("t-title", ui.title); text("t-hello", ui.hello); text("t-steps", ui.steps);

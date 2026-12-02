@@ -245,5 +245,6 @@ window.GOAL = {
   "edges": "الْأَحْرُفُ",
   "vertices": "الرُّؤُوسُ"
  },
- "voice": false
+ "voice": true,
+ "hello_audio": "audio/goal/hello.mp3"
 };

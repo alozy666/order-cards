@@ -36,7 +36,12 @@
   <!-- one question at a time -->
   <section id="quiz" class="screen" hidden aria-live="off">
     <header class="bar">
-      <p class="count" id="count"></p>
+      <div class="bar-top">
+        <p class="count" id="count"></p>
+        <button class="sound" id="sound" type="button" aria-pressed="true" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
       <ol class="dots" id="dots" aria-hidden="true"></ol>
     </header>
     <article class="card" id="card">

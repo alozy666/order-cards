@@ -71,6 +71,16 @@ button { font: inherit; color: inherit; }
 .bar { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 14px; }
 .count { font-family: var(--head); font-weight: 700; font-size: 1.15rem; color: var(--gold); }
 .count b { font-family: var(--body); font-size: 1.3rem; }
+.bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* the voice on/off button (the assessment pages have the same one) */
+.sound { width: 48px; height: 48px; flex: none; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+  background: rgba(255,244,224,0.1); box-shadow: 0 0 0 2px var(--gold); }
+.sound svg { width: 26px; height: 26px; fill: var(--gold); stroke: var(--gold); }
+.sound .off { display: none; }
+.sound[aria-pressed="false"] { box-shadow: 0 0 0 2px rgba(255,244,224,0.4); }
+.sound[aria-pressed="false"] svg { fill: rgba(255,244,224,0.6); stroke: rgba(255,244,224,0.6); }
+.sound[aria-pressed="false"] .waves { display: none; }
+.sound[aria-pressed="false"] .off { display: block; }
 .dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
 .dots li { height: 10px; border-radius: 6px; background: rgba(255,244,224,0.18); }
 .dots li.done { background: var(--gold); }
