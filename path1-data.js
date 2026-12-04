@@ -253,8 +253,8 @@ window.PATH = {
   }
  ],
  "next": {
-  "name": "طَاوِلَةُ التَّغْلِيفِ",
-  "img": "img/ui/path2.webp"
+  "name": "طَلَبِيَّةُ الْعِيدِ",
+  "img": "img/ui/goal-hero.webp"
  },
  "ui": {
   "title": "مَخْزَنُ الصَّنَادِيقِ",
